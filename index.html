@@ -3,19 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Universo Doce da Nyce | Cardápio & Encomendas</title>
+    <title>Universo Doce da Nyce | Doces Artesanais & Cardápio</title>
     <meta name="description" content="Doces artesanais feitos com carinho para adoçar o seu dia. Confira nosso cardápio e faça sua encomenda pelo WhatsApp.">
     
-    <!-- Google Fonts: Fraunces (Display Editorial) + Plus Jakarta Sans (Clean Modern UI) -->
+    <!-- Google Fonts: Playfair Display (Editorial) + Plus Jakarta Sans (Clean Modern UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- Tailwind Custom Theme Configuration -->
     <script>
@@ -23,7 +20,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        display: ['Fraunces', 'serif'],
+                        display: ['Playfair Display', 'serif'],
                         sans: ['Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
@@ -46,16 +43,12 @@
                             700: '#633B46',
                             800: '#47252F',
                             900: '#30161E',
-                        },
-                        caramel: {
-                            400: '#D99B52',
-                            500: '#C48238',
                         }
                     },
                     boxShadow: {
-                        'soft': '0 12px 32px -10px rgba(217, 83, 127, 0.16)',
-                        'card': '0 4px 20px -2px rgba(217, 83, 127, 0.09)',
-                        'float': '0 12px 32px -4px rgba(158, 43, 82, 0.28)',
+                        'soft': '0 12px 32px -10px rgba(217, 83, 127, 0.18)',
+                        'card': '0 4px 20px -2px rgba(217, 83, 127, 0.10)',
+                        'float': '0 12px 32px -4px rgba(158, 43, 82, 0.30)',
                     }
                 }
             }
@@ -63,31 +56,7 @@
     </script>
 
     <style>
-        /* Custom subtle scrollbar & animations */
-        body {
-            background: linear-gradient(180deg, #FFEBF2 0%, #FFF7FA 32%, #FFFDFD 100%);
-            color: #30161E;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .bg-sprinkles {
-            background-image: radial-gradient(#F49CB8 1.25px, transparent 1.25px), radial-gradient(#FAC4D5 1.25px, transparent 1.25px);
-            background-size: 38px 38px;
-            background-position: 0 0, 19px 19px;
-        }
-                    },
-                    boxShadow: {
-                        'soft': '0 10px 30px -10px rgba(66, 38, 29, 0.08)',
-                        'card': '0 4px 20px -2px rgba(66, 38, 29, 0.06)',
-                        'float': '0 12px 32px -4px rgba(45, 23, 16, 0.22)',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Custom subtle scrollbar & animations */
+        /* Fundo degradê rosa acolhedor com confeitos sutis */
         body {
             background: linear-gradient(180deg, #FBCFE8 0%, #FCE7F3 45%, #FDF2F8 100%);
             background-attachment: fixed;
@@ -96,21 +65,15 @@
         }
 
         .bg-sprinkles {
-            background-image: radial-gradient(#F472B6 1.35px, transparent 1.35px), radial-gradient(#F9A8D4 1.35px, transparent 1.35px), linear-gradient(180deg, #FBCFE8 0%, #FCE7F3 45%, #FDF2F8 100%);
+            background-image: 
+                radial-gradient(#F472B6 1.35px, transparent 1.35px), 
+                radial-gradient(#F9A8D4 1.35px, transparent 1.35px), 
+                linear-gradient(180deg, #FBCFE8 0%, #FCE7F3 45%, #FDF2F8 100%);
             background-size: 38px 38px, 38px 38px, 100% 100%;
             background-position: 0 0, 19px 19px, 0 0;
         }
 
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
-        }
-
-        .animate-float {
-            animation: floatSlow 4s ease-in-out infinite;
-        }
-
-        /* Hide scrollbars on horizontal filter pills */
+        /* Ocultar barra de rolagem horizontal nos filtros */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -122,64 +85,69 @@
 </head>
 <body class="font-sans antialiased bg-sprinkles min-h-screen flex flex-col selection:bg-blush-200 selection:text-cocoa-900">
 
-    <!-- Top Live Status Bar -->
-    <div id="status-banner" class="bg-blush-600 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide transition-colors duration-300 shadow-2xs">
+    <!-- FAIXA SUPERIOR DINÂMICA DE STATUS (ABERTO / FECHADO EM TEMPO REAL) -->
+    <div id="status-banner" class="bg-blush-600 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide transition-colors duration-300 shadow-sm">
         <div class="max-w-3xl mx-auto flex items-center justify-center gap-2">
-            <span id="status-dot" class="inline-block w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+            <span id="status-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
             <span id="status-text">Verificando horário de atendimento...</span>
         </div>
     </div>
 
-    <!-- Main Container (Mobile-First Link-in-Bio + Cardápio Hybrid) -->
+    <!-- CONTAINER PRINCIPAL -->
     <main class="flex-1 w-full max-w-2xl mx-auto px-4 pt-6 pb-28 sm:pt-10">
 
-        <!-- HERO / BRAND HEADER -->
-        <header class="text-center relative bg-gradient-to-b from-white via-white to-blush-50/80 backdrop-blur-md border border-blush-200 rounded-3xl p-6 sm:p-9 shadow-soft mb-6">
-            <!-- Brand Logo (Emblema Vitrine Estilizado, sem cortes e com acabamento artesanal) -->
+        <!-- CABEÇALHO & IDENTIDADE VISUAL -->
+        <header class="text-center relative bg-gradient-to-b from-white via-white to-blush-50/85 backdrop-blur-md border border-blush-200 rounded-3xl p-6 sm:p-9 shadow-soft mb-6">
+            
+            <!-- Emblema Vitrine Arredondado com Borda Dupla Rosé (Logomarca completa sem recortes) -->
             <div class="relative mx-auto w-full max-w-[270px] sm:max-w-[310px] mb-6">
-                <!-- Brilho radial rosado suave atrás do emblema -->
-                <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-blush-300/35 via-blush-200/25 to-rose-100/40 blur-xl pointer-events-none"></div>
+                <!-- Brilho radial suave -->
+                <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-blush-300/40 via-blush-200/30 to-rose-100/50 blur-xl pointer-events-none"></div>
                 
-                <!-- Cartão Vitrine Externo com Borda Dupla Delicada -->
+                <!-- Moldura Externa -->
                 <div class="relative rounded-3xl bg-white/95 p-2 border border-rose-200 shadow-[0_14px_34px_-10px_rgba(217,83,127,0.24)]">
                     <!-- Moldura Interna Artesanal -->
-                    <div class="relative rounded-2xl bg-gradient-to-b from-rose-50/60 via-white to-blush-50/70 border border-rose-200/75 px-5 py-4 flex items-center justify-center overflow-hidden">
-                        <!-- Pequenos pontos decorativos nos cantos -->
-                        <span class="absolute top-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-blush-300/80" aria-hidden="true"></span>
-                        <span class="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-blush-300/80" aria-hidden="true"></span>
-                        <span class="absolute bottom-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-blush-300/80" aria-hidden="true"></span>
-                        <span class="absolute bottom-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-blush-300/80" aria-hidden="true"></span>
+                    <div class="relative rounded-2xl bg-gradient-to-b from-rose-50/70 via-white to-blush-50/75 border border-rose-200/80 px-5 py-4 flex items-center justify-center overflow-hidden">
+                        <!-- Pontos decorativos nos cantos -->
+                        <span class="absolute top-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-blush-300" aria-hidden="true"></span>
+                        <span class="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-blush-300" aria-hidden="true"></span>
+                        <span class="absolute bottom-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-blush-300" aria-hidden="true"></span>
+                        <span class="absolute bottom-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-blush-300" aria-hidden="true"></span>
 
                         <img 
                             src="https://imgup.uk/i/GRJLeyxA.png" 
-                            alt="Logo Universo Doce da Nyce" 
+                            alt="Universo Doce da Nyce" 
                             class="relative z-10 w-full h-auto max-h-52 sm:max-h-60 object-contain drop-shadow-[0_4px_10px_rgba(158,43,82,0.12)]"
-                            onerror="this.onerror=null; this.src='https://placehold.co/320x240/FDE2EA/BE3B67?text=Universo+Doce';"
+                            onerror="this.onerror=null; this.src='https://placehold.co/320x240/FDE2EA/BE3B67?text=Universo+Doce+da+Nyce';"
                         >
                     </div>
                 </div>
             </div>
 
-            <!-- Title & Bio -->
+            <!-- Título e Subtítulo Acolhedor -->
             <h1 class="font-display text-2xl sm:text-3xl font-bold text-cocoa-900 tracking-tight mb-2">
                 Universo Doce da Nyce
             </h1>
             <p class="text-cocoa-700 text-sm sm:text-base max-w-md mx-auto leading-relaxed mb-6">
-                Doces artesanais feitos com carinho e ingredientes selecionados. Escolha suas delícias abaixo ou faça sua encomenda!
+                Doces artesanais feitos com carinho e ingredientes selecionados para adoçar o seu dia. Escolha suas delícias abaixo ou faça sua encomenda!
             </p>
 
-            <!-- Primary & Secondary Action Buttons (WhatsApp + Instagram) -->
+            <!-- DOIS BOTÕES PRINCIPAIS LADO A LADO (MESMO PADRÃO VISUAL) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
+                <!-- Botão 1: Fazer Encomenda (WhatsApp) -->
                 <a 
-                    href="https://wa.me/5521970039876?text=Ol%C3%A1!%20Nyce.%20Gostaria%20de%20fazer%20uma%20encomenda." 
+                    href="https://wa.me/5521970039876?text=Ol%C3%A1%21%20Nyce.%20Gostaria%20de%20fazer%20uma%20encomenda." 
                     target="_blank" 
                     rel="noopener noreferrer"
                     class="group inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blush-500 to-blush-600 hover:from-blush-600 hover:to-blush-700 active:scale-[0.99] text-white font-semibold text-sm text-center shadow-md shadow-blush-500/25 transition-all"
                 >
-                    <i data-lucide="message-circle" class="w-5 h-5 shrink-0 text-white group-hover:scale-110 transition-transform"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0 text-white group-hover:scale-110 transition-transform" aria-hidden="true">
+                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                    </svg>
                     <span class="leading-none">Fazer Encomenda</span>
                 </a>
 
+                <!-- Botão 2: Instagram (@universodocedanyce) -->
                 <a 
                     href="https://www.instagram.com/universodocedanyce/" 
                     target="_blank" 
@@ -196,17 +164,21 @@
             </div>
         </header>
 
-        <!-- QUICK INFO / HOW TO ORDER TIP -->
-        <div class="bg-white/95 border border-blush-200 rounded-2xl p-3.5 mb-7 flex items-center gap-3 text-xs sm:text-sm text-cocoa-800 shadow-2xs">
+        <!-- DICA RÁPIDA DE COMO PEDIR -->
+        <div class="bg-white/95 border border-blush-200 rounded-2xl p-3.5 mb-7 flex items-center gap-3 text-xs sm:text-sm text-cocoa-800 shadow-sm">
             <div class="w-9 h-9 rounded-xl bg-blush-100 flex items-center justify-center text-blush-600 shrink-0">
-                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                    <path d="M3 6h18"></path>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
             </div>
             <p class="leading-snug">
-                <strong class="font-semibold text-cocoa-900">Dica rápida:</strong> Toque no botão <span class="font-semibold text-blush-600">+ Adicionar</span> nos doces abaixo para montar seu pedido e enviar pronto para o WhatsApp da Nyce!
+                <strong class="font-semibold text-cocoa-900">Dica rápida:</strong> Toque em <span class="font-semibold text-blush-600">+ Adicionar</span> nos doces abaixo para montar sua sacola com cálculo automático de combos e enviar pronto no WhatsApp!
             </p>
         </div>
 
-        <!-- DIGITAL MENU SECTION -->
+        <!-- SEÇÃO DO CARDÁPIO INTERATIVO -->
         <section id="cardapio" aria-labelledby="menu-heading" class="mb-10">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
                 <div>
@@ -216,14 +188,21 @@
                     </h2>
                 </div>
 
-                <!-- Category Filter Pills -->
+                <!-- Filtros por Categoria -->
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filtrar cardápio">
                     <button 
                         type="button"
                         data-filter="all" 
-                        class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-blush-600 text-white shadow-2xs transition-all cursor-pointer"
+                        class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-blush-600 text-white shadow-sm transition-all cursor-pointer"
                     >
                         Todos (10)
+                    </button>
+                    <button 
+                        type="button"
+                        data-filter="tortas" 
+                        class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-cocoa-700 border border-blush-200 hover:border-blush-400 transition-all cursor-pointer"
+                    >
+                        Tortas & Fatias
                     </button>
                     <button 
                         type="button"
@@ -239,31 +218,25 @@
                     >
                         Combos Especiais
                     </button>
-                    <button 
-                        type="button"
-                        data-filter="tortas" 
-                        class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-cocoa-700 border border-blush-200 hover:border-blush-400 transition-all cursor-pointer"
-                    >
-                        Tortas & Fatias
-                    </button>
                 </div>
             </div>
 
-            <!-- Menu Grid -->
+            <!-- Grade de Produtos -->
             <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <!-- Cards rendered dynamically via JS -->
+                <!-- Os 10 itens são renderizados via JavaScript -->
             </div>
         </section>
 
-        <!-- DEDICATED CUSTOM ORDERS (ENCOMENDAS) BANNER -->
+        <!-- BANNER DE ENCOMENDAS PERSONALIZADAS -->
         <section aria-labelledby="encomendas-heading" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blush-600 via-blush-500 to-blush-700 text-white p-6 sm:p-8 shadow-soft mb-8">
-            <!-- Decorative subtle circle -->
             <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
             <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-blush-200/20 blur-2xl pointer-events-none"></div>
 
             <div class="relative z-10">
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold mb-3 backdrop-blur-2xs">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true">
+                        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+                    </svg>
                     <span>Festas, Presentes & Kits</span>
                 </div>
 
@@ -276,23 +249,28 @@
 
                 <div class="flex flex-col sm:flex-row gap-3">
                     <a 
-                        href="https://wa.me/5521970039876?text=Ol%C3%A1!%20Nyce.%20Gostaria%20de%20consultar%20disponibilidade%20para%20uma%20encomenda." 
+                        href="https://wa.me/5521970039876?text=Ol%C3%A1%21%20Nyce.%20Gostaria%20de%20fazer%20uma%20encomenda." 
                         target="_blank" 
                         rel="noopener noreferrer"
                         class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-blush-50 active:scale-[0.99] text-blush-700 font-bold text-sm shadow-md transition-all"
                     >
-                        <i data-lucide="calendar-heart" class="w-4 h-4 text-blush-600"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-blush-600" aria-hidden="true">
+                            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                        </svg>
                         <span>Encomendar pelo WhatsApp</span>
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- HOURS & CONTACT CARD -->
+        <!-- QUADRO DE HORÁRIO DE FUNCIONAMENTO -->
         <section aria-labelledby="horarios-heading" class="bg-white/95 border border-blush-200 rounded-3xl p-6 shadow-card mb-6">
             <div class="flex items-center gap-2.5 mb-4">
                 <div class="w-9 h-9 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center">
-                    <i data-lucide="clock" class="w-5 h-5"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
                 </div>
                 <div>
                     <h2 id="horarios-heading" class="font-display text-lg font-bold text-cocoa-900">
@@ -302,55 +280,58 @@
                 </div>
             </div>
 
-            <ul class="divide-y divide-blush-100 text-sm">
-                <li class="py-2.5 flex items-center justify-between" data-day="1">
+            <ul id="schedule-list" class="divide-y divide-blush-100 text-sm">
+                <li class="py-2.5 px-2.5 rounded-xl flex items-center justify-between transition-colors" data-day="1">
                     <span class="font-medium text-cocoa-800">Segunda-feira</span>
                     <span class="font-semibold text-blush-700 bg-blush-50 border border-blush-200/70 px-2.5 py-0.5 rounded-lg text-xs">15:00 – 20:00</span>
                 </li>
-                <li class="py-2.5 flex items-center justify-between" data-day="2">
+                <li class="py-2.5 px-2.5 rounded-xl flex items-center justify-between transition-colors" data-day="2">
                     <span class="font-medium text-cocoa-800">Terça-feira</span>
                     <span class="font-semibold text-blush-700 bg-blush-50 border border-blush-200/70 px-2.5 py-0.5 rounded-lg text-xs">15:00 – 20:00</span>
                 </li>
-                <li class="py-2.5 flex items-center justify-between" data-day="3">
+                <li class="py-2.5 px-2.5 rounded-xl flex items-center justify-between transition-colors" data-day="3">
                     <span class="font-medium text-cocoa-800">Quarta-feira</span>
                     <span class="font-semibold text-blush-700 bg-blush-50 border border-blush-200/70 px-2.5 py-0.5 rounded-lg text-xs">15:00 – 20:00</span>
                 </li>
-                <li class="py-2.5 flex items-center justify-between" data-day="4">
+                <li class="py-2.5 px-2.5 rounded-xl flex items-center justify-between transition-colors" data-day="4">
                     <span class="font-medium text-cocoa-800">Quinta-feira</span>
                     <span class="font-semibold text-blush-700 bg-blush-50 border border-blush-200/70 px-2.5 py-0.5 rounded-lg text-xs">15:00 – 20:00</span>
                 </li>
-                <li class="py-2.5 flex items-center justify-between" data-day="5">
+                <li class="py-2.5 px-2.5 rounded-xl flex items-center justify-between transition-colors" data-day="5">
                     <span class="font-medium text-cocoa-800">Sexta-feira</span>
                     <span class="font-semibold text-blush-700 bg-blush-50 border border-blush-200/70 px-2.5 py-0.5 rounded-lg text-xs">15:00 – 20:00</span>
                 </li>
-                <li class="py-2.5 flex items-center justify-between" data-day="6">
+                <li class="py-2.5 px-2.5 rounded-xl flex items-center justify-between transition-colors" data-day="6">
                     <span class="font-medium text-cocoa-800">Sábado</span>
                     <span class="font-semibold text-blush-700 bg-blush-50 border border-blush-200/70 px-2.5 py-0.5 rounded-lg text-xs">15:00 – 20:00</span>
                 </li>
-                <li class="py-2.5 flex items-center justify-between opacity-65" data-day="0">
+                <li class="py-2.5 px-2.5 rounded-xl flex items-center justify-between opacity-65 transition-colors" data-day="0">
                     <span class="font-medium text-cocoa-700">Domingo</span>
                     <span class="text-xs font-medium text-cocoa-700 px-2.5 py-0.5">Fechado</span>
                 </li>
             </ul>
         </section>
 
-        <!-- FOOTER (With Discreet Location & Social Links) -->
+        <!-- RODAPÉ (CONTATOS + ENDEREÇO DISCRETO) -->
         <footer class="text-center pt-2 pb-6 text-cocoa-700">
-            <div class="flex items-center justify-center gap-3 mb-4">
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
                 <a 
-                    href="https://wa.me/5521970039876?text=Ol%C3%A1!%20Nyce." 
+                    href="https://wa.me/5521970039876?text=Ol%C3%A1%21%20Nyce." 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-cocoa-800 hover:text-blush-600 transition-colors bg-white px-4 py-2 rounded-full border border-blush-200 shadow-2xs"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-cocoa-800 hover:text-blush-600 transition-colors bg-white px-4 py-2 rounded-full border border-blush-200 shadow-sm"
                 >
-                    <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 text-emerald-600" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
                     <span>(21) 97003-9876</span>
                 </a>
+
                 <a 
                     href="https://www.instagram.com/universodocedanyce/" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-rose-700 hover:text-rose-800 transition-colors bg-rose-100 hover:bg-rose-200/80 px-4 py-2 rounded-full border border-rose-200/90 shadow-2xs"
+                    class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-rose-700 hover:text-rose-800 transition-colors bg-rose-100 hover:bg-rose-200/80 px-4 py-2 rounded-full border border-rose-200/90 shadow-sm"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-rose-600" aria-hidden="true">
                         <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
@@ -361,10 +342,13 @@
                 </a>
             </div>
 
-            <!-- Subtle, low-emphasis location line as requested -->
+            <!-- Endereço discreto conforme solicitado -->
             <p class="text-[11px] text-cocoa-700/75 flex items-center justify-center gap-1 mb-1">
-                <i data-lucide="map-pin" class="w-3 h-3 shrink-0 text-blush-400"></i>
-                <span>R. Sócrates Bitencourt • Engenho da Rainha, Rio de Janeiro - RJ</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3 shrink-0 text-blush-400" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>R. Sócrates Bitencourt - Engenho da Rainha, Rio de Janeiro - RJ</span>
             </p>
             <p class="text-[11px] text-cocoa-700/60">
                 © <span id="current-year"></span> Universo Doce da Nyce
@@ -372,7 +356,7 @@
         </footer>
     </main>
 
-    <!-- FLOATING ORDER BAR (Appears when items are added to cart) -->
+    <!-- BARRA INFERIOR FIXA DA SACOLA (Aparece ao adicionar itens) -->
     <div id="floating-cart-bar" class="fixed bottom-4 inset-x-0 z-40 px-4 transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
         <div class="max-w-2xl mx-auto bg-blush-700 text-white rounded-2xl p-3.5 shadow-float border border-blush-400/30 flex items-center justify-between gap-3">
             <button 
@@ -380,11 +364,11 @@
                 onclick="openOrderModal()" 
                 class="flex items-center gap-3 text-left flex-1 min-w-0 cursor-pointer"
             >
-                <div class="relative w-10 h-10 rounded-xl bg-white text-blush-600 flex items-center justify-center shrink-0 font-bold text-sm shadow-2xs">
+                <div class="relative w-10 h-10 rounded-xl bg-white text-blush-600 flex items-center justify-center shrink-0 font-bold text-sm shadow-sm">
                     <span id="cart-badge-count">0</span>
                 </div>
                 <div class="truncate">
-                    <p class="text-xs text-blush-100">Seu pedido</p>
+                    <p class="text-xs text-blush-100">Sacola de encomenda</p>
                     <p id="cart-total-preview" class="font-bold text-sm sm:text-base text-white truncate">R$ 0,00</p>
                 </div>
             </button>
@@ -395,71 +379,83 @@
                     onclick="openOrderModal()" 
                     class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
                 >
-                    <span>Ver Pedido</span>
-                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    <span>Ver Sacola</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- FLOATING DIRECT WHATSAPP BUTTON (Visible when cart is empty) -->
+    <!-- BOTÃO FLUTUANTE DISCRETO DO WHATSAPP (Visível quando a sacola está vazia) -->
     <a 
         id="floating-wa-btn"
-        href="https://wa.me/5521970039876?text=Ol%C3%A1!%20Nyce." 
+        href="https://wa.me/5521970039876?text=Ol%C3%A1%21%20Nyce." 
         target="_blank" 
         rel="noopener noreferrer"
         aria-label="Conversar no WhatsApp com a Nyce"
         class="fixed bottom-5 right-5 z-30 flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-4 py-3.5 rounded-full shadow-float transition-all duration-300"
     >
-        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+        </svg>
         <span class="text-xs font-bold pr-0.5">WhatsApp</span>
     </a>
 
-    <!-- ORDER REVIEW MODAL / DRAWER -->
+    <!-- MODAL / GAVETA DA SACOLA DE PEDIDOS -->
     <div id="order-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <!-- Backdrop -->
+        <!-- Fundo escuro -->
         <div class="fixed inset-0 bg-cocoa-900/60 backdrop-blur-xs transition-opacity" onclick="closeOrderModal()"></div>
 
-        <!-- Modal Sheet -->
+        <!-- Conteúdo da Gaveta -->
         <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center p-0 sm:p-4 pointer-events-none">
-            <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-cream-200 overflow-hidden pointer-events-auto flex flex-col max-h-[88vh]">
+            <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-blush-200 overflow-hidden pointer-events-auto flex flex-col max-h-[88vh]">
                 
-                <!-- Modal Header -->
-                <div class="px-5 py-4 border-b border-cream-100 flex items-center justify-between bg-cream-50">
+                <!-- Cabeçalho do Modal -->
+                <div class="px-5 py-4 border-b border-blush-100 flex items-center justify-between bg-blush-50/70">
                     <div>
-                        <h3 id="modal-title" class="font-display text-lg font-bold text-cocoa-900">Resumo da Encomenda</h3>
-                        <p class="text-xs text-cocoa-700">Revise seus itens antes de enviar no WhatsApp</p>
+                        <h3 id="modal-title" class="font-display text-lg font-bold text-cocoa-900">Sua Sacola de Doces</h3>
+                        <p class="text-xs text-cocoa-700">Combos calculados automaticamente</p>
                     </div>
                     <button 
                         type="button" 
                         onclick="closeOrderModal()" 
-                        aria-label="Fechar resumo"
-                        class="w-9 h-9 rounded-full bg-white border border-cream-200 flex items-center justify-center text-cocoa-800 hover:bg-blush-50 cursor-pointer"
+                        aria-label="Fechar sacola"
+                        class="w-9 h-9 rounded-full bg-white border border-blush-200 flex items-center justify-center text-cocoa-800 hover:bg-blush-50 cursor-pointer"
                     >
-                        <i data-lucide="x" class="w-4 h-4"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
+                            <path d="M18 6 6 18"></path>
+                            <path d="m6 6 12 12"></path>
+                        </svg>
                     </button>
                 </div>
 
-                <!-- Modal Items List -->
-                <div id="modal-items-list" class="p-5 overflow-y-auto divide-y divide-cream-100 flex-1">
-                    <!-- Dynamic items injected here -->
+                <!-- Lista de Itens na Sacola -->
+                <div id="modal-items-list" class="p-5 overflow-y-auto divide-y divide-blush-100 flex-1">
+                    <!-- Itens injetados dinamicamente -->
                 </div>
 
-                <!-- Optional Customer Note -->
-                <div class="px-5 py-3 bg-cream-50/70 border-t border-cream-100">
+                <!-- Campo de Observação -->
+                <div class="px-5 py-3 bg-blush-50/40 border-t border-blush-100">
                     <label for="customer-note" class="block text-xs font-semibold text-cocoa-800 mb-1">
-                        Observação ou sabor desejado (opcional):
+                        Observação ou sabores desejados (opcional):
                     </label>
                     <input 
                         type="text" 
                         id="customer-note" 
                         placeholder="Ex: Sabores das trufas, horário de retirada..."
-                        class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-cream-200 bg-white focus:outline-none focus:border-blush-400 text-cocoa-900"
+                        class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-blush-200 bg-white focus:outline-none focus:border-blush-400 text-cocoa-900"
                     >
                 </div>
 
-                <!-- Modal Footer -->
-                <div class="p-5 border-t border-cream-200 bg-white">
+                <!-- Rodapé do Modal -->
+                <div class="p-5 border-t border-blush-200 bg-white">
+                    <div id="modal-savings-row" class="hidden items-center justify-between text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 rounded-xl px-3 py-1.5 mb-2.5">
+                        <span>Economia aplicada nos combos:</span>
+                        <span id="modal-savings-value">- R$ 0,00</span>
+                    </div>
+
                     <div class="flex items-center justify-between mb-4">
                         <span class="text-sm font-medium text-cocoa-700">Total estimado</span>
                         <span id="modal-total-value" class="font-display text-xl font-bold text-cocoa-900">R$ 0,00</span>
@@ -469,7 +465,7 @@
                         <button 
                             type="button" 
                             onclick="clearCart()" 
-                            class="px-3.5 py-3 rounded-2xl border border-cream-200 text-cocoa-700 hover:bg-cream-100 text-xs font-semibold transition-colors cursor-pointer"
+                            class="px-3.5 py-3 rounded-2xl border border-blush-200 text-cocoa-700 hover:bg-blush-50 text-xs font-semibold transition-colors cursor-pointer"
                         >
                             Limpar
                         </button>
@@ -478,7 +474,10 @@
                             onclick="sendOrderToWhatsApp()" 
                             class="flex-1 py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
                         >
-                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
+                                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                                <path d="M22 2 11 13"></path>
+                            </svg>
                             <span>Enviar Pedido no WhatsApp</span>
                         </button>
                     </div>
@@ -487,9 +486,29 @@
         </div>
     </div>
 
-    <!-- APPLICATION LOGIC -->
+    <!-- LÓGICA DA APLICAÇÃO -->
     <script>
-        // 1. MENU DATA (Exact items & prices provided by user - Fatias de Torta & Brigadeiro first)
+        // Ilustração SVG dedicada de Cacho de Uva Verde Fresca com Folha (para Bombom de Uva)
+        const GREEN_GRAPE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" class="w-6 h-6 inline-block align-middle shrink-0" aria-hidden="true">
+            <path d="M18 8.5C18 5.8 19.8 3.8 22.5 3.5" fill="none" stroke="#5C4033" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18.2 7.5C15.2 5.2 11.5 6 10.5 8.8C13.2 9.8 16.5 9.2 18.2 7.5Z" fill="#4CAF50"/>
+            <path d="M18.5 7.5C21.2 5.5 24.8 6.5 25.5 9.2C22.8 9.8 19.8 9 18.5 7.5Z" fill="#66BB6A"/>
+            <circle cx="14" cy="13.5" r="4.3" fill="#8BC34A"/>
+            <circle cx="22" cy="13.5" r="4.3" fill="#7CB342"/>
+            <circle cx="18" cy="14.5" r="4.5" fill="#9CCC65"/>
+            <circle cx="12.5" cy="19.5" r="4.3" fill="#7CB342"/>
+            <circle cx="23.5" cy="19.5" r="4.3" fill="#689F38"/>
+            <circle cx="18" cy="20.5" r="4.6" fill="#8BC34A"/>
+            <circle cx="15" cy="25.8" r="4.2" fill="#7CB342"/>
+            <circle cx="21" cy="25.8" r="4.2" fill="#689F38"/>
+            <circle cx="18" cy="30.2" r="4.1" fill="#8BC34A"/>
+            <circle cx="12.8" cy="12.2" r="1.1" fill="#DCEDC8" opacity="0.9"/>
+            <circle cx="16.8" cy="13.2" r="1.2" fill="#DCEDC8" opacity="0.9"/>
+            <circle cx="16.8" cy="19.2" r="1.2" fill="#DCEDC8" opacity="0.9"/>
+            <circle cx="16.8" cy="28.9" r="1.1" fill="#DCEDC8" opacity="0.9"/>
+        </svg>`;
+
+        // 1. LISTA COMPLETA DOS 10 PRODUTOS NA ORDEM SOLICITADA
         const MENU_ITEMS = [
             {
                 id: 'fatias-torta',
@@ -498,23 +517,23 @@
                 priceLabel: 'A partir de R$ 15,00',
                 isStartingPrice: true,
                 category: 'tortas',
-                description: 'Fatias generosas de tortas doces artesanais. Consulte os sabores do dia!',
+                description: 'Fatias generosas de tortas doces artesanais com recheios cremosos. Consulte os sabores do dia!',
                 badge: 'Sob consulta',
-                emoji: '🍰'
+                icon: '🍰'
             },
             {
                 id: 'brigadeiro',
                 name: 'Brigadeiro',
                 price: 2.50,
                 priceLabel: 'R$ 2,50',
-                comboText: 'Combo: 5x por R$ 10,00',
+                comboText: 'Promoção Combo: 5x por R$ 10,00',
                 comboQty: 5,
                 comboPrice: 10.00,
                 category: 'doces',
                 isCombo: true,
-                description: 'O tradicional brigadeiro gourmet enrolado com muito carinho.',
+                description: 'O tradicional brigadeiro gourmet enrolado com chocolate nobre e muito carinho.',
                 badge: '5x R$ 10,00',
-                emoji: '🤎'
+                icon: '🤎'
             },
             {
                 id: 'brownie',
@@ -522,9 +541,9 @@
                 price: 10.00,
                 priceLabel: 'R$ 10,00',
                 category: 'doces',
-                description: 'Casquinha crocante por fora, super úmido e chocolatudo por dentro.',
+                description: 'Casquinha crocante por fora, super úmido e intensamente chocolatudo por dentro.',
                 badge: 'Clássico',
-                emoji: '🍫'
+                icon: '🍫'
             },
             {
                 id: 'palha-italiana',
@@ -532,9 +551,9 @@
                 price: 8.00,
                 priceLabel: 'R$ 8,00',
                 category: 'doces',
-                description: 'Brigadeiro cremoso artesanal com pedaços crocantes de biscoito.',
+                description: 'Brigadeiro cremoso artesanal intercalado com pedaços crocantes de biscoito.',
                 badge: null,
-                emoji: '🍪'
+                icon: '🍪'
             },
             {
                 id: 'pastel-ninho',
@@ -542,23 +561,23 @@
                 price: 10.00,
                 priceLabel: 'R$ 10,00',
                 category: 'doces',
-                description: 'Massa macia de leite Ninho recheada com muita cremosidade.',
+                description: 'Massa macia de leite Ninho recheada com muita cremosidade que derrete na boca.',
                 badge: 'Queridinho',
-                emoji: '🥟'
+                icon: '🥟'
             },
             {
                 id: 'trufas',
                 name: 'Trufas',
                 price: 4.00,
                 priceLabel: 'R$ 4,00',
-                comboText: 'Combo: 3x por R$ 10,00',
+                comboText: 'Promoção Combo: 3x por R$ 10,00',
                 comboQty: 3,
                 comboPrice: 10.00,
                 category: 'doces',
                 isCombo: true,
-                description: 'Chocolate nobre derretendo na boca com recheios variados.',
+                description: 'Casquinha de chocolate nobre com recheios variados e textura aveludada.',
                 badge: '3x R$ 10,00',
-                emoji: '🍬'
+                icon: '🍬'
             },
             {
                 id: 'bombom-uva',
@@ -566,26 +585,9 @@
                 price: 15.00,
                 priceLabel: 'R$ 15,00',
                 category: 'doces',
-                description: 'Uvas verdes fresquinhas envoltas em creme branco e cobertura de chocolate.',
+                description: 'Uvas verdes fresquinhas e selecionadas envoltas em creme branco e cobertura de chocolate.',
                 badge: 'Refrescante',
-                emoji: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" class="w-6 h-6 inline-block align-middle" aria-hidden="true">
-                    <path d="M18 8.5C18 5.8 19.8 3.8 22.5 3.5" fill="none" stroke="#5C4033" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M18.2 7.5C15.2 5.2 11.5 6 10.5 8.8C13.2 9.8 16.5 9.2 18.2 7.5Z" fill="#4CAF50"/>
-                    <path d="M18.5 7.5C21.2 5.5 24.8 6.5 25.5 9.2C22.8 9.8 19.8 9 18.5 7.5Z" fill="#66BB6A"/>
-                    <circle cx="14" cy="13.5" r="4.3" fill="#8BC34A"/>
-                    <circle cx="22" cy="13.5" r="4.3" fill="#7CB342"/>
-                    <circle cx="18" cy="14.5" r="4.5" fill="#9CCC65"/>
-                    <circle cx="12.5" cy="19.5" r="4.3" fill="#7CB342"/>
-                    <circle cx="23.5" cy="19.5" r="4.3" fill="#689F38"/>
-                    <circle cx="18" cy="20.5" r="4.6" fill="#8BC34A"/>
-                    <circle cx="15" cy="25.8" r="4.2" fill="#7CB342"/>
-                    <circle cx="21" cy="25.8" r="4.2" fill="#689F38"/>
-                    <circle cx="18" cy="30.2" r="4.1" fill="#8BC34A"/>
-                    <circle cx="12.8" cy="12.2" r="1.1" fill="#DCEDC8" opacity="0.85"/>
-                    <circle cx="16.8" cy="13.2" r="1.2" fill="#DCEDC8" opacity="0.85"/>
-                    <circle cx="16.8" cy="19.2" r="1.2" fill="#DCEDC8" opacity="0.85"/>
-                    <circle cx="16.8" cy="28.9" r="1.1" fill="#DCEDC8" opacity="0.85"/>
-                </svg>`
+                icon: GREEN_GRAPE_SVG
             },
             {
                 id: 'copo-felicidade',
@@ -593,9 +595,9 @@
                 price: 15.00,
                 priceLabel: 'R$ 15,00',
                 category: 'doces',
-                description: 'Camadas generosas de cremes, chocolate, bolo e complementos irresistíveis.',
+                description: 'Camadas generosas de cremes artesanais, chocolate, bolo fofinho e complementos irresistíveis.',
                 badge: 'Sucesso',
-                emoji: '🍨'
+                icon: '🍨'
             },
             {
                 id: 'cone-trufado',
@@ -603,9 +605,9 @@
                 price: 7.00,
                 priceLabel: 'R$ 7,00',
                 category: 'doces',
-                description: 'Casquinha banhada no chocolate e recheada até a pontinha.',
+                description: 'Casquinha crocante banhada no chocolate e recheada até a pontinha.',
                 badge: null,
-                emoji: '🍦'
+                icon: '🍦'
             },
             {
                 id: 'torta-salgada',
@@ -613,35 +615,51 @@
                 price: 20.00,
                 priceLabel: 'R$ 20,00',
                 category: 'tortas',
-                description: 'Massa leve e saborosa com recheio bem temperado e cremoso.',
+                description: 'Massa leve e douradinha com recheio bem temperado e super cremoso.',
                 badge: 'Salgado',
-                emoji: '🥧'
+                icon: '🥧'
             }
         ];
 
         const WHATSAPP_NUMBER = '5521970039876';
-        let cart = {}; // { itemId: quantity }
+        let cart = {};
         let currentFilter = 'all';
 
-        // Format currency to BRL
+        // Formatar moeda para Real (R$)
         function formatBRL(value) {
             return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
         }
 
-        // Calculate item subtotal with automatic combo pricing (Trufas 3x10, Brigadeiro 5x10)
-        function calculateItemSubtotal(item, qty) {
-            if (!qty || qty <= 0) return 0;
-            if (item.comboQty && item.comboPrice) {
-                const combos = Math.floor(qty / item.comboQty);
-                const remainder = qty % item.comboQty;
-                return (combos * item.comboPrice) + (remainder * item.price);
+        // Calcular subtotal com regra automática de combos (5 Brigadeiros = R$ 10 | 3 Trufas = R$ 10)
+        function calculateItemPricing(item, qty) {
+            if (!qty || qty <= 0) {
+                return { subtotal: 0, regularTotal: 0, savings: 0, combosCount: 0 };
             }
-            return qty * item.price;
+            const regularTotal = qty * item.price;
+            if (item.comboQty && item.comboPrice) {
+                const combosCount = Math.floor(qty / item.comboQty);
+                const remainder = qty % item.comboQty;
+                const subtotal = (combosCount * item.comboPrice) + (remainder * item.price);
+                return {
+                    subtotal,
+                    regularTotal,
+                    savings: Math.max(0, regularTotal - subtotal),
+                    combosCount
+                };
+            }
+            return {
+                subtotal: regularTotal,
+                regularTotal,
+                savings: 0,
+                combosCount: 0
+            };
         }
 
-        // Render Menu Cards
+        // Renderizar os cards do cardápio
         function renderMenu() {
             const grid = document.getElementById('menu-grid');
+            if (!grid) return;
+
             const filteredItems = MENU_ITEMS.filter(item => {
                 if (currentFilter === 'all') return true;
                 if (currentFilter === 'combos') return item.isCombo === true;
@@ -659,7 +677,7 @@
                             <div class="flex items-start justify-between gap-2 mb-2">
                                 <div class="flex items-center gap-2.5">
                                     <span class="w-10 h-10 rounded-xl bg-blush-50 border border-blush-100 flex items-center justify-center text-xl shrink-0" aria-hidden="true">
-                                        ${item.emoji}
+                                        ${item.icon}
                                     </span>
                                     <div>
                                         <h3 class="font-display font-bold text-base text-cocoa-900 leading-tight">
@@ -683,13 +701,16 @@
 
                             ${item.comboText ? `
                                 <div class="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blush-50 border border-blush-200 text-[11px] font-semibold text-blush-700">
-                                    <i data-lucide="tag" class="w-3 h-3 text-blush-500"></i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3 text-blush-500 shrink-0" aria-hidden="true">
+                                        <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path>
+                                        <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                                    </svg>
                                     <span>${item.comboText}</span>
                                 </div>
                             ` : ''}
                         </div>
 
-                        <!-- Card Actions: Add to Cart OR Direct WhatsApp -->
+                        <!-- Ações do Card: Pedir direto no WhatsApp OU + Adicionar à Sacola -->
                         <div class="pt-3 border-t border-blush-100 flex items-center justify-between gap-2">
                             <a 
                                 href="${directWaUrl}" 
@@ -698,7 +719,9 @@
                                 class="text-xs font-semibold text-cocoa-700 hover:text-emerald-700 inline-flex items-center gap-1 py-1.5 px-2 rounded-lg hover:bg-emerald-50 transition-colors"
                                 title="Pedir este item direto no WhatsApp"
                             >
-                                <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 text-emerald-600 shrink-0" aria-hidden="true">
+                                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                                </svg>
                                 <span>Pedir direto</span>
                             </a>
 
@@ -708,18 +731,23 @@
                                     onclick="updateItemQty('${item.id}', 1)"
                                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blush-50 hover:bg-blush-500 text-blush-700 hover:text-white border border-blush-200 hover:border-blush-500 font-semibold text-xs transition-all cursor-pointer active:scale-95"
                                 >
-                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true">
+                                        <path d="M5 12h14"></path>
+                                        <path d="M12 5v14"></path>
+                                    </svg>
                                     <span>Adicionar</span>
                                 </button>
                             ` : `
-                                <div class="inline-flex items-center gap-1 bg-blush-600 text-white rounded-xl p-1 shadow-2xs">
+                                <div class="inline-flex items-center gap-1 bg-blush-600 text-white rounded-xl p-1 shadow-sm">
                                     <button 
                                         type="button" 
                                         onclick="updateItemQty('${item.id}', -1)"
                                         aria-label="Diminuir quantidade de ${item.name}"
                                         class="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition-colors cursor-pointer"
                                     >
-                                        <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true">
+                                            <path d="M5 12h14"></path>
+                                        </svg>
                                     </button>
                                     <span class="w-6 text-center text-xs font-bold">${qty}</span>
                                     <button 
@@ -728,7 +756,10 @@
                                         aria-label="Aumentar quantidade de ${item.name}"
                                         class="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition-colors cursor-pointer"
                                     >
-                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true">
+                                            <path d="M5 12h14"></path>
+                                            <path d="M12 5v14"></path>
+                                        </svg>
                                     </button>
                                 </div>
                             `}
@@ -736,11 +767,9 @@
                     </article>
                 `;
             }).join('');
-
-            lucide.createIcons();
         }
 
-        // Update Cart Quantity
+        // Atualizar quantidade na sacola
         function updateItemQty(itemId, delta) {
             const current = cart[itemId] || 0;
             const next = Math.max(0, current + delta);
@@ -753,18 +782,21 @@
             updateCartUI();
         }
 
-        // Update Floating Cart Bar & Modal Summary
+        // Atualizar barra flutuante e resumo da sacola
         function updateCartUI() {
             const entries = Object.entries(cart);
             let totalCount = 0;
             let totalPrice = 0;
+            let totalSavings = 0;
             let hasStartingPrice = false;
 
             entries.forEach(([id, qty]) => {
                 const item = MENU_ITEMS.find(i => i.id === id);
                 if (item) {
+                    const pricing = calculateItemPricing(item, qty);
                     totalCount += qty;
-                    totalPrice += calculateItemSubtotal(item, qty);
+                    totalPrice += pricing.subtotal;
+                    totalSavings += pricing.savings;
                     if (item.isStartingPrice) hasStartingPrice = true;
                 }
             });
@@ -785,16 +817,27 @@
                 floatingWaBtn.classList.remove('opacity-0', 'pointer-events-none', 'scale-75');
             }
 
-            renderModalItems(totalPrice, hasStartingPrice);
+            renderModalItems(totalPrice, totalSavings, hasStartingPrice);
         }
 
-        // Render Modal Items
-        function renderModalItems(totalPrice, hasStartingPrice) {
+        // Renderizar itens dentro da gaveta da sacola
+        function renderModalItems(totalPrice, totalSavings, hasStartingPrice) {
             const list = document.getElementById('modal-items-list');
             const modalTotal = document.getElementById('modal-total-value');
+            const savingsRow = document.getElementById('modal-savings-row');
+            const savingsValue = document.getElementById('modal-savings-value');
             const entries = Object.entries(cart);
 
             modalTotal.textContent = `${hasStartingPrice ? 'A partir de ' : ''}${formatBRL(totalPrice)}`;
+
+            if (totalSavings > 0) {
+                savingsRow.classList.remove('hidden');
+                savingsRow.classList.add('flex');
+                savingsValue.textContent = `- ${formatBRL(totalSavings)}`;
+            } else {
+                savingsRow.classList.add('hidden');
+                savingsRow.classList.remove('flex');
+            }
 
             if (entries.length === 0) {
                 list.innerHTML = `<p class="text-sm text-cocoa-700 text-center py-8">Sua sacola está vazia.</p>`;
@@ -803,44 +846,51 @@
 
             list.innerHTML = entries.map(([id, qty]) => {
                 const item = MENU_ITEMS.find(i => i.id === id);
-                const subtotal = calculateItemSubtotal(item, qty);
-                const comboApplied = item.comboQty && qty >= item.comboQty;
+                const pricing = calculateItemPricing(item, qty);
 
                 return `
                     <div class="py-3 flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <p class="font-semibold text-sm text-cocoa-900 truncate flex items-center gap-1.5"><span>${item.emoji}</span><span>${item.name}</span></p>
-                            <p class="text-xs text-cocoa-700">
-                                ${formatBRL(subtotal)}
-                                ${comboApplied ? `<span class="ml-1 text-[11px] font-semibold text-amber-700">(Combo aplicado!)</span>` : ''}
+                            <p class="font-semibold text-sm text-cocoa-900 truncate flex items-center gap-1.5">
+                                <span>${item.icon}</span>
+                                <span>${item.name}</span>
+                            </p>
+                            <p class="text-xs text-cocoa-700 mt-0.5">
+                                <span class="font-semibold text-cocoa-900">${formatBRL(pricing.subtotal)}</span>
+                                ${pricing.combosCount > 0 ? `<span class="ml-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-md">Combo aplicado (-${formatBRL(pricing.savings)})</span>` : ''}
                             </p>
                         </div>
 
-                        <div class="inline-flex items-center gap-1.5 bg-cream-100 rounded-xl p-1 shrink-0">
+                        <div class="inline-flex items-center gap-1.5 bg-blush-50 border border-blush-200 rounded-xl p-1 shrink-0">
                             <button 
                                 type="button" 
                                 onclick="updateItemQty('${item.id}', -1)"
-                                class="w-7 h-7 rounded-lg bg-white text-cocoa-900 flex items-center justify-center shadow-2xs cursor-pointer"
+                                aria-label="Diminuir ${item.name}"
+                                class="w-7 h-7 rounded-lg bg-white text-cocoa-900 flex items-center justify-center shadow-sm cursor-pointer"
                             >
-                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                </svg>
                             </button>
                             <span class="w-6 text-center text-xs font-bold text-cocoa-900">${qty}</span>
                             <button 
                                 type="button" 
                                 onclick="updateItemQty('${item.id}', 1)"
-                                class="w-7 h-7 rounded-lg bg-white text-cocoa-900 flex items-center justify-center shadow-2xs cursor-pointer"
+                                aria-label="Aumentar ${item.name}"
+                                class="w-7 h-7 rounded-lg bg-white text-cocoa-900 flex items-center justify-center shadow-sm cursor-pointer"
                             >
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="M12 5v14"></path>
+                                </svg>
                             </button>
                         </div>
                     </div>
                 `;
             }).join('');
-
-            lucide.createIcons();
         }
 
-        // Modal Controls
+        // Controles do Modal da Sacola
         function openOrderModal() {
             document.getElementById('order-modal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
@@ -858,27 +908,32 @@
             closeOrderModal();
         }
 
-        // Build formatted WhatsApp message and open link
+        // Montar mensagem formatada e abrir WhatsApp (wa.me)
         function sendOrderToWhatsApp() {
             const entries = Object.entries(cart);
             if (entries.length === 0) return;
 
             let lines = ['Olá! Nyce. Gostaria de fazer uma encomenda pelo cardápio:', ''];
             let total = 0;
+            let totalSavings = 0;
             let hasStartingPrice = false;
 
             entries.forEach(([id, qty]) => {
                 const item = MENU_ITEMS.find(i => i.id === id);
                 if (item) {
-                    const sub = calculateItemSubtotal(item, qty);
-                    total += sub;
+                    const pricing = calculateItemPricing(item, qty);
+                    total += pricing.subtotal;
+                    totalSavings += pricing.savings;
                     if (item.isStartingPrice) hasStartingPrice = true;
-                    const comboNote = (item.comboQty && qty >= item.comboQty) ? ' [Combo]' : '';
-                    lines.push(`• ${qty}x ${item.name}${comboNote} — ${formatBRL(sub)}`);
+                    const comboNote = pricing.combosCount > 0 ? ` [${pricing.combosCount}x Combo]` : '';
+                    lines.push(`• ${qty}x ${item.name}${comboNote} — ${formatBRL(pricing.subtotal)}`);
                 }
             });
 
             lines.push('');
+            if (totalSavings > 0) {
+                lines.push(`*Desconto dos combos:* -${formatBRL(totalSavings)}`);
+            }
             lines.push(`*Total estimado:* ${hasStartingPrice ? 'A partir de ' : ''}${formatBRL(total)}`);
 
             const note = document.getElementById('customer-note').value.trim();
@@ -890,4 +945,83 @@
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
             window.open(url, '_blank', 'noopener,noreferrer');
         }
-// ... existing code ... -->
+
+        // Configurar botões de filtro do cardápio
+        function setupFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentFilter = btn.getAttribute('data-filter');
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-blush-600', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'text-cocoa-700', 'border', 'border-blush-200');
+                    });
+                    btn.classList.add('bg-blush-600', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-white', 'text-cocoa-700', 'border', 'border-blush-200');
+                    renderMenu();
+                });
+            });
+        }
+
+        // Verificar horário de funcionamento em tempo real (America/Sao_Paulo: Seg a Sáb, 15:00 às 20:00)
+        function updateStoreStatus() {
+            const banner = document.getElementById('status-banner');
+            const dot = document.getElementById('status-dot');
+            const text = document.getElementById('status-text');
+
+            try {
+                const now = new Date();
+                const spString = now.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' });
+                const spDate = new Date(spString);
+                const day = spDate.getDay(); // 0 = Domingo, 1..6 = Segunda a Sábado
+                const hour = spDate.getHours();
+                const minutes = spDate.getMinutes();
+                const currentMinutes = hour * 60 + minutes;
+
+                const openMinutes = 15 * 60;  // 15:00
+                const closeMinutes = 20 * 60; // 20:00
+                const isOpenDay = day >= 1 && day <= 6;
+                const isOpenNow = isOpenDay && currentMinutes >= openMinutes && currentMinutes < closeMinutes;
+
+                // Destacar dia atual na tabela de horários
+                const dayRow = document.querySelector(`#schedule-list li[data-day="${day}"]`);
+                if (dayRow) {
+                    dayRow.classList.add('bg-blush-50/90', 'font-semibold');
+                }
+
+                if (isOpenNow) {
+                    banner.className = 'bg-emerald-600 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide transition-colors duration-300 shadow-sm';
+                    dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-emerald-200 animate-pulse';
+                    text.textContent = 'Aberto agora • Atendimento até às 20:00';
+                } else {
+                    banner.className = 'bg-blush-600 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide transition-colors duration-300 shadow-sm';
+                    dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-rose-200';
+                    if (isOpenDay && currentMinutes < openMinutes) {
+                        textContent = 'Fechado agora • Abrimos hoje às 15:00 (Encomendas liberadas!)';
+                    } else if (day === 6 && currentMinutes >= closeMinutes) {
+                        text.textContent = 'Fechado agora • Voltamos segunda-feira às 15:00';
+                    } else if (day === 0) {
+                        text.textContent = 'Fechado hoje • Voltamos segunda-feira às 15:00';
+                    } else {
+                        text.textContent = 'Fechado agora • Funcionamento Seg a Sáb, 15:00 às 20:00';
+                    }
+                }
+            } catch (e) {
+                text.textContent = 'Atendimento: Segunda a Sábado, 15:00 às 20:00';
+            }
+        }
+
+        // Inicializar tudo ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            setupFilters();
+            renderMenu();
+            updateCartUI();
+            updateStoreStatus();
+            setInterval(updateStoreStatus, 60000);
+        });
+    </script>
+</body>
+</html>
