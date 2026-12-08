@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universo Doce da Nyce | Cardápio & Encomendas</title>
+    <meta name="description" content="Doces artesanais feitos com carinho para adoçar o seu dia. Confira nosso cardápio e faça sua encomenda pelo WhatsApp.">
+    
+    <!-- Google Fonts: Fraunces (Display Editorial) + Plus Jakarta Sans (Clean Modern UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fraunces', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FFF9FB',
+                            100: '#FDF0F4',
+                            200: '#F9DCE5',
+                        },
+                        blush: {
+                            50: '#FFF2F6',
+                            100: '#FDE2EA',
+                            200: '#FAC4D5',
+                            300: '#F49CB8',
+                            400: '#E8749A',
+                            500: '#D9537F',
+                            600: '#BE3B67',
+                            700: '#9E2B52',
+                        },
+                        cocoa: {
+                            700: '#633B46',
+                            800: '#47252F',
+                            900: '#30161E',
+                        },
+                        caramel: {
+                            400: '#D99B52',
+                            500: '#C48238',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 12px 32px -10px rgba(217, 83, 127, 0.16)',
+                        'card': '0 4px 20px -2px rgba(217, 83, 127, 0.09)',
+                        'float': '0 12px 32px -4px rgba(158, 43, 82, 0.28)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle scrollbar & animations */
+        body {
+            background: linear-gradient(180deg, #FFEBF2 0%, #FFF7FA 32%, #FFFDFD 100%);
+            color: #30161E;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bg-sprinkles {
+            background-image: radial-gradient(#F49CB8 1.25px, transparent 1.25px), radial-gradient(#FAC4D5 1.25px, transparent 1.25px);
+            background-size: 38px 38px;
+            background-position: 0 0, 19px 19px;
+        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(66, 38, 29, 0.08)',
+                        'card': '0 4px 20px -2px rgba(66, 38, 29, 0.06)',
+                        'float': '0 12px 32px -4px rgba(45, 23, 16, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle scrollbar & animations */
+        body {
+            background: linear-gradient(180deg, #FBCFE8 0%, #FCE7F3 45%, #FDF2F8 100%);
+            background-attachment: fixed;
+            color: #30161E;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bg-sprinkles {
+            background-image: radial-gradient(#F472B6 1.35px, transparent 1.35px), radial-gradient(#F9A8D4 1.35px, transparent 1.35px), linear-gradient(180deg, #FBCFE8 0%, #FCE7F3 45%, #FDF2F8 100%);
+            background-size: 38px 38px, 38px 38px, 100% 100%;
+            background-position: 0 0, 19px 19px, 0 0;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Hide scrollbars on horizontal filter pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-sprinkles min-h-screen flex flex-col selection:bg-blush-200 selection:text-cocoa-900">
+
+    <!-- Top Live Status Bar -->
+    <div id="status-banner" class="bg-blush-600 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide transition-colors duration-300 shadow-2xs">
+        <div class="max-w-3xl mx-auto flex items-center justify-center gap-2">
+            <span id="status-dot" class="inline-block w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+            <span id="status-text">Verificando horário de atendimento...</span>
+        </div>
+    </div>
+
+    <!-- Main Container (Mobile-First Link-in-Bio + Cardápio Hybrid) -->
+    <main class="flex-1 w-full max-w-2xl mx-auto px-4 pt-6 pb-28 sm:pt-10">
+
+        <!-- HERO / BRAND HEADER -->
+        <header class="text-center relative bg-gradient-to-b from-white via-white to-blush-50/80 backdrop-blur-md border border-blush-200 rounded-3xl p-6 sm:p-9 shadow-soft mb-6">
+            <!-- Brand Logo (Emblema Vitrine Estilizado, sem cortes e com acabamento artesanal) -->
+            <div class="relative mx-auto w-full max-w-[270px] sm:max-w-[310px] mb-6">
+                <!-- Brilho radial rosado suave atrás do emblema -->
+                <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-blush-300/35 via-blush-200/25 to-rose-100/40 blur-xl pointer-events-none"></div>
+                
+                <!-- Cartão Vitrine Externo com Borda Dupla Delicada -->
+                <div class="relative rounded-3xl bg-white/95 p-2 border border-rose-200 shadow-[0_14px_34px_-10px_rgba(217,83,127,0.24)]">
+                    <!-- Moldura Interna Artesanal -->
+                    <div class="relative rounded-2xl bg-gradient-to-b from-rose-50/60 via-white to-blush-50/70 border border-rose-200/75 px-5 py-4 flex items-center justify-center overflow-hidden">
+                        <!-- Pequenos pontos decorativos nos cantos -->
+                        <span class="absolute top-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-blush-300/80" aria-hidden="true"></span>
+                        <span class="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-blush-300/80" aria-hidden="true"></span>
+                        <span class="absolute bottom-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-blush-300/80" aria-hidden="true"></span>
+                        <span class="absolute bottom-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-blush-300/80" aria-hidden="true"></span>
+
+                        <img 
+                            src="https://imgup.uk/i/GRJLeyxA.png" 
+                            alt="Logo Universo Doce da Nyce" 
+                            class="relative z-10 w-full h-auto max-h-52 sm:max-h-60 object-contain drop-shadow-[0_4px_10px_rgba(158,43,82,0.12)]"
+                            onerror="this.onerror=null; this.src='https://placehold.co/320x240/FDE2EA/BE3B67?text=Universo+Doce';"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Title & Bio -->
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-cocoa-900 tracking-tight mb-2">
+                Universo Doce da Nyce
+            </h1>
+            <p class="text-cocoa-700 text-sm sm:text-base max-w-md mx-auto leading-relaxed mb-6">
+                Doces artesanais feitos com carinho e ingredientes selecionados. Escolha suas delícias abaixo ou faça sua encomenda!
+            </p>
+
+            <!-- Primary & Secondary Action Buttons (WhatsApp + Instagram) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
+                <a 
+                    href="https://api.whatsapp.com/send/?phone=5521970039876&text=Ol%C3%A1!%20Nyce.%20Gostaria%20de%20fazer%20uma%20encomenda." 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="group inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blush-500 to-blush-600 hover:from-blush-600 hover:to-blush-700 active:scale-[0.99] text-white font-semibold text-sm text-center shadow-md shadow-blush-500/25 transition-all"
+                >
+                    <i data-lucide="message-circle" class="w-5 h-5 shrink-0 text-white group-hover:scale-110 transition-transform"></i>
+                    <span class="leading-none">Fazer Encomenda</span>
+                </a>
+
+                <a 
+                    href="https://www.instagram.com/universodocedanyce/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="group inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blush-500 to-blush-600 hover:from-blush-600 hover:to-blush-700 active:scale-[0.99] text-white font-semibold text-sm text-center shadow-md shadow-blush-500/25 transition-all"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0 text-white group-hover:scale-110 transition-transform" aria-hidden="true">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                    </svg>
+                    <span class="leading-none">@universodocedanyce</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- QUICK INFO / HOW TO ORDER TIP -->
+        <div class="bg-white/95 border border-blush-200 rounded-2xl p-3.5 mb-7 flex items-center gap-3 text-xs sm:text-sm text-cocoa-800 shadow-2xs">
+            <div class="w-9 h-9 rounded-xl bg-blush-100 flex items-center justify-center text-blush-600 shrink-0">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            </div>
+            <p class="leading-snug">
+                <strong class="font-semibold text-cocoa-900">Dica rápida:</strong> Toque no botão <span class="font-semibold text-blush-600">+ Adicionar</span> nos doces abaixo para montar seu pedido e enviar pronto para o WhatsApp da Nyce!
+            </p>
+        </div>
+
+        <!-- DIGITAL MENU SECTION -->
+        <section id="cardapio" aria-labelledby="menu-heading" class="mb-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blush-600">Doces Artesanais</span>
+                    <h2 id="menu-heading" class="font-display text-2xl font-bold text-cocoa-900">
+                        Nosso Cardápio
+                    </h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filtrar cardápio">
+                    <button 
+                        type="button"
+                        data-filter="all" 
+                        class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-blush-600 text-white shadow-2xs transition-all cursor-pointer"
+                    >
+                        Todos (10)
+                    </button>
+                    <button 
+                        type="button"
+                        data-filter="doces" 
+                        class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-cocoa-700 border border-blush-200 hover:border-blush-400 transition-all cursor-pointer"
+                    >
+                        Doces & Chocolates
+                    </button>
+                    <button 
+                        type="button"
+                        data-filter="combos" 
+                        class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-cocoa-700 border border-blush-200 hover:border-blush-400 transition-all cursor-pointer"
+                    >
+                        Combos Especiais
+                    </button>
+                    <button 
+                        type="button"
+                        data-filter="tortas" 
+                        class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-cocoa-700 border border-blush-200 hover:border-blush-400 transition-all cursor-pointer"
+                    >
+                        Tortas & Fatias
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Cards rendered dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- DEDICATED CUSTOM ORDERS (ENCOMENDAS) BANNER -->
+        <section aria-labelledby="encomendas-heading" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blush-600 via-blush-500 to-blush-700 text-white p-6 sm:p-8 shadow-soft mb-8">
+            <!-- Decorative subtle circle -->
+            <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
+            <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-blush-200/20 blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold mb-3 backdrop-blur-2xs">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Festas, Presentes & Kits</span>
+                </div>
+
+                <h2 id="encomendas-heading" class="font-display text-xl sm:text-2xl font-bold text-white mb-2">
+                    Encomendas Personalizadas
+                </h2>
+                <p class="text-blush-50 text-sm leading-relaxed mb-5 max-w-lg">
+                    Vai comemorar uma data especial, montar uma caixinha de presente ou pedir sabores específicos de tortas e doces? Fale diretamente com a Nyce para consultar disponibilidade e agendar sua encomenda!
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a 
+                        href="https://api.whatsapp.com/send/?phone=5521970039876&text=Ol%C3%A1!%20Nyce.%20Gostaria%20de%20consultar%20disponibilidade%20para%20uma%20encomenda." 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-blush-50 active:scale-[0.99] text-blush-700 font-bold text-sm shadow-md transition-all"
+                    >
+                        <i data-lucide="calendar-heart" class="w-4 h-4 text-blush-600"></i>
+                        <span>Encomendar pelo WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOURS & CONTACT CARD -->
+        <section aria-labelledby="horarios-heading" class="bg-white/95 border border-blush-200 rounded-3xl p-6 shadow-card mb-6">
+            <div class="flex items-center gap-2.5 mb-4">
+                <div class="w-9 h-9 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center">
+                    <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 id="horarios-heading" class="font-display text-lg font-bold text-cocoa-900">
+                        Horário de Atendimento
+                    </h2>
+                    <p class="text-xs text-cocoa-700">Pedidos e retiradas no horário abaixo</p>
+                </div>
+            </div>
+
+            <ul class="divide-y divide-blush-100 text-sm">
+                <li class="py-2.5 flex items-center justify-between" data-day="1">
+                    <span class="font-medium text-cocoa-800">Segunda-feira</span>
+                    <span class="font-semibold text-blush-700 bg-blush-50 border border-blush-200/70 px-2.5 py-0.5 rounded-lg text-xs">15:00 – 20:00</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between" data-day="2">
+                    <span class="font-medium text-cocoa-800">Terça-feira</span>
+                    <span class="font-semibold text-blush-700 bg-blush-50 border border-blush-200/70 px-2.5 py-0.5 rounded-lg text-xs">15:00 – 20:00</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between" data-day="3">
+                    <span class="font-medium text-cocoa-800">Quarta-feira</span>
+                    <span class="font-semibold text-blush-700 bg-blush-50 border border-blush-200/70 px-2.5 py-0.5 rounded-lg text-xs">15:00 – 20:00</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between" data-day="4">
+                    <span class="font-medium text-cocoa-800">Quinta-feira</span>
+                    <span class="font-semibold text-blush-700 bg-blush-50 border border-blush-200/70 px-2.5 py-0.5 rounded-lg text-xs">15:00 – 20:00</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between" data-day="5">
+                    <span class="font-medium text-cocoa-800">Sexta-feira</span>
+                    <span class="font-semibold text-blush-700 bg-blush-50 border border-blush-200/70 px-2.5 py-0.5 rounded-lg text-xs">15:00 – 20:00</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between" data-day="6">
+                    <span class="font-medium text-cocoa-800">Sábado</span>
+                    <span class="font-semibold text-blush-700 bg-blush-50 border border-blush-200/70 px-2.5 py-0.5 rounded-lg text-xs">15:00 – 20:00</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between opacity-65" data-day="0">
+                    <span class="font-medium text-cocoa-700">Domingo</span>
+                    <span class="text-xs font-medium text-cocoa-700 px-2.5 py-0.5">Fechado</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- FOOTER (With Discreet Location & Social Links) -->
+        <footer class="text-center pt-2 pb-6 text-cocoa-700">
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <a 
+                    href="https://api.whatsapp.com/send/?phone=5521970039876&text=Ol%C3%A1!%20Nyce." 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-cocoa-800 hover:text-blush-600 transition-colors bg-white px-4 py-2 rounded-full border border-blush-200 shadow-2xs"
+                >
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    <span>(21) 97003-9876</span>
+                </a>
+                <a 
+                    href="https://www.instagram.com/universodocedanyce/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-rose-700 hover:text-rose-800 transition-colors bg-rose-100 hover:bg-rose-200/80 px-4 py-2 rounded-full border border-rose-200/90 shadow-2xs"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-rose-600" aria-hidden="true">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                    </svg>
+                    <span>@universodocedanyce</span>
+                </a>
+            </div>
+
+            <!-- Subtle, low-emphasis location line as requested -->
+            <p class="text-[11px] text-cocoa-700/75 flex items-center justify-center gap-1 mb-1">
+                <i data-lucide="map-pin" class="w-3 h-3 shrink-0 text-blush-400"></i>
+                <span>R. Sócrates Bitencourt • Engenho da Rainha, Rio de Janeiro - RJ</span>
+            </p>
+            <p class="text-[11px] text-cocoa-700/60">
+                © <span id="current-year"></span> Universo Doce da Nyce
+            </p>
+        </footer>
+    </main>
+
+    <!-- FLOATING ORDER BAR (Appears when items are added to cart) -->
+    <div id="floating-cart-bar" class="fixed bottom-4 inset-x-0 z-40 px-4 transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
+        <div class="max-w-2xl mx-auto bg-blush-700 text-white rounded-2xl p-3.5 shadow-float border border-blush-400/30 flex items-center justify-between gap-3">
+            <button 
+                type="button" 
+                onclick="openOrderModal()" 
+                class="flex items-center gap-3 text-left flex-1 min-w-0 cursor-pointer"
+            >
+                <div class="relative w-10 h-10 rounded-xl bg-white text-blush-600 flex items-center justify-center shrink-0 font-bold text-sm shadow-2xs">
+                    <span id="cart-badge-count">0</span>
+                </div>
+                <div class="truncate">
+                    <p class="text-xs text-blush-100">Seu pedido</p>
+                    <p id="cart-total-preview" class="font-bold text-sm sm:text-base text-white truncate">R$ 0,00</p>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button 
+                    type="button" 
+                    onclick="openOrderModal()" 
+                    class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                >
+                    <span>Ver Pedido</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING DIRECT WHATSAPP BUTTON (Visible when cart is empty) -->
+    <a 
+        id="floating-wa-btn"
+        href="https://api.whatsapp.com/send/?phone=5521970039876&text=Ol%C3%A1!%20Nyce." 
+        target="_blank" 
+        rel="noopener noreferrer"
+        aria-label="Conversar no WhatsApp com a Nyce"
+        class="fixed bottom-5 right-5 z-30 flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-4 py-3.5 rounded-full shadow-float transition-all duration-300"
+    >
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="text-xs font-bold pr-0.5">WhatsApp</span>
+    </a>
+
+    <!-- ORDER REVIEW MODAL / DRAWER -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-cocoa-900/60 backdrop-blur-xs transition-opacity" onclick="closeOrderModal()"></div>
+
+        <!-- Modal Sheet -->
+        <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center p-0 sm:p-4 pointer-events-none">
+            <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-cream-200 overflow-hidden pointer-events-auto flex flex-col max-h-[88vh]">
+                
+                <!-- Modal Header -->
+                <div class="px-5 py-4 border-b border-cream-100 flex items-center justify-between bg-cream-50">
+                    <div>
+                        <h3 id="modal-title" class="font-display text-lg font-bold text-cocoa-900">Resumo da Encomenda</h3>
+                        <p class="text-xs text-cocoa-700">Revise seus itens antes de enviar no WhatsApp</p>
+                    </div>
+                    <button 
+                        type="button" 
+                        onclick="closeOrderModal()" 
+                        aria-label="Fechar resumo"
+                        class="w-9 h-9 rounded-full bg-white border border-cream-200 flex items-center justify-center text-cocoa-800 hover:bg-blush-50 cursor-pointer"
+                    >
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Items List -->
+                <div id="modal-items-list" class="p-5 overflow-y-auto divide-y divide-cream-100 flex-1">
+                    <!-- Dynamic items injected here -->
+                </div>
+
+                <!-- Optional Customer Note -->
+                <div class="px-5 py-3 bg-cream-50/70 border-t border-cream-100">
+                    <label for="customer-note" class="block text-xs font-semibold text-cocoa-800 mb-1">
+                        Observação ou sabor desejado (opcional):
+                    </label>
+                    <input 
+                        type="text" 
+                        id="customer-note" 
+                        placeholder="Ex: Sabores das trufas, horário de retirada..."
+                        class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-cream-200 bg-white focus:outline-none focus:border-blush-400 text-cocoa-900"
+                    >
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="p-5 border-t border-cream-200 bg-white">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm font-medium text-cocoa-700">Total estimado</span>
+                        <span id="modal-total-value" class="font-display text-xl font-bold text-cocoa-900">R$ 0,00</span>
+                    </div>
+
+                    <div class="flex gap-2.5">
+                        <button 
+                            type="button" 
+                            onclick="clearCart()" 
+                            class="px-3.5 py-3 rounded-2xl border border-cream-200 text-cocoa-700 hover:bg-cream-100 text-xs font-semibold transition-colors cursor-pointer"
+                        >
+                            Limpar
+                        </button>
+                        <button 
+                            type="button" 
+                            onclick="sendOrderToWhatsApp()" 
+                            class="flex-1 py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+                        >
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Enviar Pedido no WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPLICATION LOGIC -->
+    <script>
+        // 1. MENU DATA (Exact items & prices provided by user - Fatias de Torta & Brigadeiro first)
+        const MENU_ITEMS = [
+            {
+                id: 'fatias-torta',
+                name: 'Fatias de Torta',
+                price: 15.00,
+                priceLabel: 'A partir de R$ 15,00',
+                isStartingPrice: true,
+                category: 'tortas',
+                description: 'Fatias generosas de tortas doces artesanais. Consulte os sabores do dia!',
+                badge: 'Sob consulta',
+                emoji: '🍰'
+            },
+            {
+                id: 'brigadeiro',
+                name: 'Brigadeiro',
+                price: 2.50,
+                priceLabel: 'R$ 2,50',
+                comboText: 'Combo: 5x por R$ 10,00',
+                comboQty: 5,
+                comboPrice: 10.00,
+                category: 'doces',
+                isCombo: true,
+                description: 'O tradicional brigadeiro gourmet enrolado com muito carinho.',
+                badge: '5x R$ 10,00',
+                emoji: '🤎'
+            },
+            {
+                id: 'brownie',
+                name: 'Brownie',
+                price: 10.00,
+                priceLabel: 'R$ 10,00',
+                category: 'doces',
+                description: 'Casquinha crocante por fora, super úmido e chocolatudo por dentro.',
+                badge: 'Clássico',
+                emoji: '🍫'
+            },
+            {
+                id: 'palha-italiana',
+                name: 'Palha Italiana',
+                price: 8.00,
+                priceLabel: 'R$ 8,00',
+                category: 'doces',
+                description: 'Brigadeiro cremoso artesanal com pedaços crocantes de biscoito.',
+                badge: null,
+                emoji: '🍪'
+            },
+            {
+                id: 'pastel-ninho',
+                name: 'Pastel de Ninho',
+                price: 10.00,
+                priceLabel: 'R$ 10,00',
+                category: 'doces',
+                description: 'Massa macia de leite Ninho recheada com muita cremosidade.',
+                badge: 'Queridinho',
+                emoji: '🥟'
+            },
+            {
+                id: 'trufas',
+                name: 'Trufas',
+                price: 4.00,
+                priceLabel: 'R$ 4,00',
+                comboText: 'Combo: 3x por R$ 10,00',
+                comboQty: 3,
+                comboPrice: 10.00,
+                category: 'doces',
+                isCombo: true,
+                description: 'Chocolate nobre derretendo na boca com recheios variados.',
+                badge: '3x R$ 10,00',
+                emoji: '🍬'
+            },
+            {
+                id: 'bombom-uva',
+                name: 'Bombom de Uva',
+                price: 15.00,
+                priceLabel: 'R$ 15,00',
+                category: 'doces',
+                description: 'Uvas verdes fresquinhas envoltas em creme branco e cobertura de chocolate.',
+                badge: 'Refrescante',
+                emoji: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" class="w-6 h-6 inline-block align-middle" aria-hidden="true">
+                    <path d="M18 8.5C18 5.8 19.8 3.8 22.5 3.5" fill="none" stroke="#5C4033" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M18.2 7.5C15.2 5.2 11.5 6 10.5 8.8C13.2 9.8 16.5 9.2 18.2 7.5Z" fill="#4CAF50"/>
+                    <path d="M18.5 7.5C21.2 5.5 24.8 6.5 25.5 9.2C22.8 9.8 19.8 9 18.5 7.5Z" fill="#66BB6A"/>
+                    <circle cx="14" cy="13.5" r="4.3" fill="#8BC34A"/>
+                    <circle cx="22" cy="13.5" r="4.3" fill="#7CB342"/>
+                    <circle cx="18" cy="14.5" r="4.5" fill="#9CCC65"/>
+                    <circle cx="12.5" cy="19.5" r="4.3" fill="#7CB342"/>
+                    <circle cx="23.5" cy="19.5" r="4.3" fill="#689F38"/>
+                    <circle cx="18" cy="20.5" r="4.6" fill="#8BC34A"/>
+                    <circle cx="15" cy="25.8" r="4.2" fill="#7CB342"/>
+                    <circle cx="21" cy="25.8" r="4.2" fill="#689F38"/>
+                    <circle cx="18" cy="30.2" r="4.1" fill="#8BC34A"/>
+                    <circle cx="12.8" cy="12.2" r="1.1" fill="#DCEDC8" opacity="0.85"/>
+                    <circle cx="16.8" cy="13.2" r="1.2" fill="#DCEDC8" opacity="0.85"/>
+                    <circle cx="16.8" cy="19.2" r="1.2" fill="#DCEDC8" opacity="0.85"/>
+                    <circle cx="16.8" cy="28.9" r="1.1" fill="#DCEDC8" opacity="0.85"/>
+                </svg>`
+            },
+            {
+                id: 'copo-felicidade',
+                name: 'Copo da Felicidade',
+                price: 15.00,
+                priceLabel: 'R$ 15,00',
+                category: 'doces',
+                description: 'Camadas generosas de cremes, chocolate, bolo e complementos irresistíveis.',
+                badge: 'Sucesso',
+                emoji: '🍨'
+            },
+            {
+                id: 'cone-trufado',
+                name: 'Cone Trufado',
+                price: 7.00,
+                priceLabel: 'R$ 7,00',
+                category: 'doces',
+                description: 'Casquinha banhada no chocolate e recheada até a pontinha.',
+                badge: null,
+                emoji: '🍦'
+            },
+            {
+                id: 'torta-salgada',
+                name: 'Torta Salgada',
+                price: 20.00,
+                priceLabel: 'R$ 20,00',
+                category: 'tortas',
+                description: 'Massa leve e saborosa com recheio bem temperado e cremoso.',
+                badge: 'Salgado',
+                emoji: '🥧'
+            }
+        ];
+
+        const WHATSAPP_NUMBER = '5521970039876';
+        let cart = {}; // { itemId: quantity }
+        let currentFilter = 'all';
+
+        // Format currency to BRL
+        function formatBRL(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Calculate item subtotal with automatic combo pricing (Trufas 3x10, Brigadeiro 5x10)
+        function calculateItemSubtotal(item, qty) {
+            if (!qty || qty <= 0) return 0;
+            if (item.comboQty && item.comboPrice) {
+                const combos = Math.floor(qty / item.comboQty);
+                const remainder = qty % item.comboQty;
+                return (combos * item.comboPrice) + (remainder * item.price);
+            }
+            return qty * item.price;
+        }
+
+        // Render Menu Cards
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const filteredItems = MENU_ITEMS.filter(item => {
+                if (currentFilter === 'all') return true;
+                if (currentFilter === 'combos') return item.isCombo === true;
+                return item.category === currentFilter;
+            });
+
+            grid.innerHTML = filteredItems.map(item => {
+                const qty = cart[item.id] || 0;
+                const directMsg = encodeURIComponent(`Olá! Nyce. Gostaria de encomendar: ${item.name} (${item.priceLabel}).`);
+                const directWaUrl = `https://api.whatsapp.com/send/?phone=${WHATSAPP_NUMBER}&text=${directMsg}`;
+
+                return `
+                    <article class="bg-white border ${qty > 0 ? 'border-blush-500 ring-2 ring-blush-200' : 'border-blush-200/80'} rounded-2xl p-4 shadow-card flex flex-col justify-between transition-all hover:border-blush-400">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-10 h-10 rounded-xl bg-blush-50 border border-blush-100 flex items-center justify-center text-xl shrink-0" aria-hidden="true">
+                                        ${item.emoji}
+                                    </span>
+                                    <div>
+                                        <h3 class="font-display font-bold text-base text-cocoa-900 leading-tight">
+                                            ${item.name}
+                                        </h3>
+                                        <p class="font-bold text-sm text-blush-600 mt-0.5">
+                                            ${item.priceLabel}
+                                        </p>
+                                    </div>
+                                </div>
+                                ${item.badge ? `
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${item.isCombo ? 'bg-blush-100 text-blush-700 border border-blush-300' : 'bg-blush-50 text-blush-600 border border-blush-200/70'} shrink-0">
+                                        ${item.badge}
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <p class="text-xs text-cocoa-700 leading-relaxed mb-3">
+                                ${item.description}
+                            </p>
+
+                            ${item.comboText ? `
+                                <div class="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blush-50 border border-blush-200 text-[11px] font-semibold text-blush-700">
+                                    <i data-lucide="tag" class="w-3 h-3 text-blush-500"></i>
+                                    <span>${item.comboText}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Card Actions: Add to Cart OR Direct WhatsApp -->
+                        <div class="pt-3 border-t border-blush-100 flex items-center justify-between gap-2">
+                            <a 
+                                href="${directWaUrl}" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="text-xs font-semibold text-cocoa-700 hover:text-emerald-700 inline-flex items-center gap-1 py-1.5 px-2 rounded-lg hover:bg-emerald-50 transition-colors"
+                                title="Pedir este item direto no WhatsApp"
+                            >
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                <span>Pedir direto</span>
+                            </a>
+
+                            ${qty === 0 ? `
+                                <button 
+                                    type="button" 
+                                    onclick="updateItemQty('${item.id}', 1)"
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blush-50 hover:bg-blush-500 text-blush-700 hover:text-white border border-blush-200 hover:border-blush-500 font-semibold text-xs transition-all cursor-pointer active:scale-95"
+                                >
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    <span>Adicionar</span>
+                                </button>
+                            ` : `
+                                <div class="inline-flex items-center gap-1 bg-blush-600 text-white rounded-xl p-1 shadow-2xs">
+                                    <button 
+                                        type="button" 
+                                        onclick="updateItemQty('${item.id}', -1)"
+                                        aria-label="Diminuir quantidade de ${item.name}"
+                                        class="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition-colors cursor-pointer"
+                                    >
+                                        <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <span class="w-6 text-center text-xs font-bold">${qty}</span>
+                                    <button 
+                                        type="button" 
+                                        onclick="updateItemQty('${item.id}', 1)"
+                                        aria-label="Aumentar quantidade de ${item.name}"
+                                        class="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition-colors cursor-pointer"
+                                    >
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Update Cart Quantity
+        function updateItemQty(itemId, delta) {
+            const current = cart[itemId] || 0;
+            const next = Math.max(0, current + delta);
+            if (next === 0) {
+                delete cart[itemId];
+            } else {
+                cart[itemId] = next;
+            }
+            renderMenu();
+            updateCartUI();
+        }
+
+        // Update Floating Cart Bar & Modal Summary
+        function updateCartUI() {
+            const entries = Object.entries(cart);
+            let totalCount = 0;
+            let totalPrice = 0;
+            let hasStartingPrice = false;
+
+            entries.forEach(([id, qty]) => {
+                const item = MENU_ITEMS.find(i => i.id === id);
+                if (item) {
+                    totalCount += qty;
+                    totalPrice += calculateItemSubtotal(item, qty);
+                    if (item.isStartingPrice) hasStartingPrice = true;
+                }
+            });
+
+            const floatingBar = document.getElementById('floating-cart-bar');
+            const floatingWaBtn = document.getElementById('floating-wa-btn');
+            const badgeCount = document.getElementById('cart-badge-count');
+            const totalPreview = document.getElementById('cart-total-preview');
+
+            badgeCount.textContent = totalCount;
+            totalPreview.textContent = `${hasStartingPrice ? 'A partir de ' : ''}${formatBRL(totalPrice)}`;
+
+            if (totalCount > 0) {
+                floatingBar.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+                floatingWaBtn.classList.add('opacity-0', 'pointer-events-none', 'scale-75');
+            } else {
+                floatingBar.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+                floatingWaBtn.classList.remove('opacity-0', 'pointer-events-none', 'scale-75');
+            }
+
+            renderModalItems(totalPrice, hasStartingPrice);
+        }
+
+        // Render Modal Items
+        function renderModalItems(totalPrice, hasStartingPrice) {
+            const list = document.getElementById('modal-items-list');
+            const modalTotal = document.getElementById('modal-total-value');
+            const entries = Object.entries(cart);
+
+            modalTotal.textContent = `${hasStartingPrice ? 'A partir de ' : ''}${formatBRL(totalPrice)}`;
+
+            if (entries.length === 0) {
+                list.innerHTML = `<p class="text-sm text-cocoa-700 text-center py-8">Sua sacola está vazia.</p>`;
+                return;
+            }
+
+            list.innerHTML = entries.map(([id, qty]) => {
+                const item = MENU_ITEMS.find(i => i.id === id);
+                const subtotal = calculateItemSubtotal(item, qty);
+                const comboApplied = item.comboQty && qty >= item.comboQty;
+
+                return `
+                    <div class="py-3 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-semibold text-sm text-cocoa-900 truncate flex items-center gap-1.5"><span>${item.emoji}</span><span>${item.name}</span></p>
+                            <p class="text-xs text-cocoa-700">
+                                ${formatBRL(subtotal)}
+                                ${comboApplied ? `<span class="ml-1 text-[11px] font-semibold text-amber-700">(Combo aplicado!)</span>` : ''}
+                            </p>
+                        </div>
+
+                        <div class="inline-flex items-center gap-1.5 bg-cream-100 rounded-xl p-1 shrink-0">
+                            <button 
+                                type="button" 
+                                onclick="updateItemQty('${item.id}', -1)"
+                                class="w-7 h-7 rounded-lg bg-white text-cocoa-900 flex items-center justify-center shadow-2xs cursor-pointer"
+                            >
+                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <span class="w-6 text-center text-xs font-bold text-cocoa-900">${qty}</span>
+                            <button 
+                                type="button" 
+                                onclick="updateItemQty('${item.id}', 1)"
+                                class="w-7 h-7 rounded-lg bg-white text-cocoa-900 flex items-center justify-center shadow-2xs cursor-pointer"
+                            >
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Modal Controls
+        function openOrderModal() {
+            document.getElementById('order-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function clearCart() {
+            cart = {};
+            renderMenu();
+            updateCartUI();
+            closeOrderModal();
+        }
+
+        // Build formatted WhatsApp message and open link
+        function sendOrderToWhatsApp() {
+            const entries = Object.entries(cart);
+            if (entries.length === 0) return;
+
+            let lines = ['Olá! Nyce. Gostaria de fazer uma encomenda pelo cardápio:', ''];
+            let total = 0;
+            let hasStartingPrice = false;
+
+            entries.forEach(([id, qty]) => {
+                const item = MENU_ITEMS.find(i => i.id === id);
+                if (item) {
+                    const sub = calculateItemSubtotal(item, qty);
+                    total += sub;
+                    if (item.isStartingPrice) hasStartingPrice = true;
+                    const comboNote = (item.comboQty && qty >= item.comboQty) ? ' [Combo]' : '';
+                    lines.push(`• ${qty}x ${item.name}${comboNote} — ${formatBRL(sub)}`);
+                }
+            });
+
+            lines.push('');
+            lines.push(`*Total estimado:* ${hasStartingPrice ? 'A partir de ' : ''}${formatBRL(total)}`);
+
+            const note = document.getElementById('customer-note').value.trim();
+            if (note) {
+                lines.push(`*Observação:* ${note}`);
+            }
+
+            const encodedMessage = encodeURIComponent(lines.join('\n'));
+            const url = `https://api.whatsapp.com/send/?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Category Filter Setup
+        function setupFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-blush-600', 'text-white', 'shadow-2xs');
+                        b.classList.add('bg-white', 'text-cocoa-700', 'border', 'border-blush-200');
+                    });
+                    btn.classList.remove('bg-white', 'text-cocoa-700', 'border', 'border-blush-200');
+                    btn.classList.add('bg-blush-600', 'text-white', 'shadow-2xs');
+
+                    currentFilter = btn.dataset.filter;
+                    renderMenu();
+                });
+            });
+        }
+
+        // Live Store Status Check (Mon-Sat, 15:00 - 20:00)
+        function updateStoreStatus() {
+            const now = new Date();
+            const day = now.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+            const hour = now.getHours();
+            const isOpenDay = day >= 1 && day <= 6;
+            const isOpenHour = hour >= 15 && hour < 20;
+            const isOpen = isOpenDay && isOpenHour;
+
+            const banner = document.getElementById('status-banner');
+            const dot = document.getElementById('status-dot');
+            const text = document.getElementById('status-text');
+
+            // Highlight today in schedule list
+            const dayRow = document.querySelector(`li[data-day="${day}"]`);
+            if (dayRow) {
+                dayRow.classList.add('bg-blush-100/70', 'px-2.5', 'rounded-xl', '-mx-2.5');
+            }
+
+            if (isOpen) {
+                banner.classList.remove('bg-blush-600');
+                banner.classList.add('bg-emerald-700');
+                dot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-300 animate-ping';
+                text.textContent = 'Aberto agora • Atendimento até às 20:00';
+            } else {
+                banner.classList.remove('bg-emerald-700');
+                banner.classList.add('bg-blush-600');
+                dot.className = 'inline-block w-2 h-2 rounded-full bg-blush-200';
+                if (isOpenDay && hour < 15) {
+                    text.textContent = 'Abre hoje às 15:00 • Já estamos aceitando encomendas!';
+                } else {
+                    text.textContent = 'Fechado agora • Atendemos Seg a Sáb, das 15h às 20h';
+                }
+            }
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            setupFilters();
+            renderMenu();
+            updateStoreStatus();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
